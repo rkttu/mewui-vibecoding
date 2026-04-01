@@ -1,0 +1,81 @@
+# OS-generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Build outputs
+artifacts/
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Dd]ebug/
+[Rr]elease/
+[Ll]og/
+[Ll]ogs/
+publish/
+Generated\ Files/
+
+# Test and coverage output
+[Tt]est[Rr]esult*/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+coverage*/
+coverage*.json
+coverage*.xml
+coverage*.info
+BenchmarkDotNet.Artifacts/
+
+# NuGet packages and publish artifacts
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+*.nuget.props
+*.nuget.targets
+*.publish.xml
+*.pubxml
+*.pubxml.user
+*.azurePubxml
+PublishScripts/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+
+# IDE caches
+.vs/
+.vscode/*
+!.vscode/mcp.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+.idea/
+_ReSharper*/
+
+# Logs and temporary files
+mono_crash.*
+*.binlog
+*.cache
+*.cachefile
+*.log
+*.pidb
+*.svclog
+*.tmp
+*.tmp_proj
+
+# Node/tooling caches
+node_modules/
+.history/
+
+# Environment files
+.env
+.env.*
+!.env.example

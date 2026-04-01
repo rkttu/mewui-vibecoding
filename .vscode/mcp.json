@@ -1,0 +1,18 @@
+{
+  "servers": {
+    "MicrosoftLearn": {
+      "type": "http",
+      "url": "https://learn.microsoft.com/api/mcp"
+    },
+    "Context7": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"]
+    },
+    "HandMirrorMcp": {
+      "type": "stdio",
+      "command": "dnx",
+      "args": ["HandMirrorMcp@0.1.1", "--yes"]
+    }
+  }
+}
