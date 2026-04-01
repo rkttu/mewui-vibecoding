@@ -360,3 +360,25 @@ The MewUI metapackage includes all platforms and rendering backends. Filter at p
 - For GUI runtime validation, prefer asking the user to verify the launched result on screen instead of claiming full runtime success from CLI output alone.
 - Do not leave `// TODO` comments; provide a complete implementation whenever possible.
 - Only use the three MCP servers: HandMirrorMcp, Microsoft Learn, and Context7.
+
+---
+
+## 11. Known Issues & Version-Specific Workarounds
+
+> The issues listed in this section are tied to specific package versions. Before applying a workaround, check whether the issue has been resolved in a newer release. If you are using a version newer than the affected range, skip the workaround entirely.
+
+### 11.1 `MultiLineTextBox.Wrap = true` crashes on macOS 26 (Tahoe)
+
+- **Affected versions**: `Aprillz.MewUI` 0.15.0 – 0.15.1
+- **Platform**: macOS 26 (Tahoe) — all minor versions tested up to 26.4
+- **Symptom**: Setting `MultiLineTextBox.Wrap = true` causes an `NSInvalidArgumentException` crash (`-[__NSCFType initWithTypefaceInfo:key:renderingMode:]: unrecognized selector`) during `NSWindow` initialization, before the window is displayed.
+- **Root cause**: The `Wrap` property setter triggers a font descriptor lookup via CoreText/UIFoundation. On macOS 26, this corrupts the internal `__NSFontTypefaceInfo` font cache. When AppKit subsequently creates window chrome buttons (close/minimize/maximize), `+[NSFont systemFontOfSize:width:]` hits the corrupted cache and crashes.
+- **Workaround**: Do **not** set `Wrap = true` on `MultiLineTextBox` when targeting macOS 26. The text box will function normally without word-wrapping. All other `MultiLineTextBox` properties (`Placeholder`, `Height`, `Padding`, etc.) are safe to use.
+  ```csharp
+  // ❌ Crashes on macOS 26:
+  new MultiLineTextBox { Wrap = true }
+
+  // ✅ Safe on all platforms:
+  new MultiLineTextBox { Placeholder = "Type here...", Height = 500 }
+  ```
+- **Tracking**: Reported to the MewUI project. Remove this workaround once a fixed version is released and update the affected version range above accordingly.
